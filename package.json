@@ -15,6 +15,7 @@
     "dev:web": "npm run dev -w webapp",
     "build": "npm run build -w webapp && npm run build -w agent",
     "start": "npm run build && npm run start -w agent",
+    "dist": "npm run build && npm run dist -w agent",
     "typecheck": "tsc -p shared --noEmit && tsc -p agent --noEmit && tsc -p webapp --noEmit",
     "test": "vitest run",
     "docs:check": "node scripts/check-docs.mjs",
