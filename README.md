@@ -36,16 +36,23 @@ To change keys, open the LiveDeck window → **Keys**: click a key to edit its l
 See `AGENTS.md` for the map and commands, `docs/architecture.md` for how the parts connect.
 
 ## Credits
-Proudly developed by Jason Mello. Inspired by [PadNook](https://github.com/AgaresFX/PadNook) (MIT), a Windows macro pad. See `THIRD-PARTY-NOTICES.md`. LiveDeck is MIT licensed.
+Proudly developed by Jason Mello. Inspired by [PadNook](https://github.com/AgaresFX/PadNook) (MIT), a Windows macro pad. See `THIRD-PARTY-NOTICES.md`.
+
+## License
+LiveDeck is free software under the [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later). You can use, study, change and share it; copies and changed versions you distribute must stay under the same license, with their source code. Code adapted from PadNook keeps its MIT notice in `THIRD-PARTY-NOTICES.md`.
 
 ---
 
 ## Português
+Licença: GPL-3.0-or-later (software livre; quem distribuir versões modificadas precisa manter a mesma licença e publicar o código).
+
 O LiveDeck transforma o celular ou tablet que você já tem num **controlador de live para o OBS Studio**, no Mac e no Windows. Pelo Wi-Fi de casa, numa grade de botões no iPhone, iPad ou Android, você entra ao vivo, grava, troca de cena, muta o microfone, salva replay e dispara atalhos de teclado e sons. Sem nuvem e sem conta.
 
 Para instalar a partir do código: tenha o Node.js 24, rode `npm install` e `npm start`, e leia o QR code com a câmera do celular. No OBS, ative **Ferramentas → Configurações do servidor WebSocket**.
 
 ## Español
+Licencia: GPL-3.0-or-later (software libre; quien distribuya versiones modificadas debe mantener la misma licencia y publicar el código).
+
 LiveDeck convierte tu teléfono o tablet en un **controlador para transmisiones en OBS Studio**, en Mac y Windows. Por el Wi-Fi de tu casa, con una cuadrícula de botones en iPhone, iPad o Android, puedes salir en vivo, grabar, cambiar de escena, silenciar el micrófono, guardar repeticiones y lanzar atajos de teclado y sonidos. Sin nube y sin cuenta.
 
 Para instalarlo desde el código: con Node.js 24, ejecuta `npm install` y `npm start`, y escanea el código QR con la cámara del teléfono. En OBS, activa **Herramientas → Configuración del servidor WebSocket**.
