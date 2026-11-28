@@ -42,6 +42,7 @@ export function PairScreen() {
       </form>
       {error && <p className="error" role="alert">{error}</p>}
       {status !== 'online' && <p className="muted">Looking for the computer…</p>}
+      <p className="credit">Proudly developed by Jason Mello</p>
     </main>
   );
 }

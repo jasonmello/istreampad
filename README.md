@@ -30,13 +30,13 @@ LiveDeck opens a window with a QR code. Scan it with the phone camera (same Wi-F
 - **macOS**: for keyboard shortcuts, allow LiveDeck in System Settings → Privacy & Security → Accessibility.
 - **Full screen on the phone**: iPhone/iPad, Safari → Share → Add to Home Screen; Android, Chrome → ⋮ → Add to Home screen.
 
-To change keys, edit `config.json` in the data folder (tray menu → Open data folder). See `docs/content.md`. A visual editor is next.
+To change keys, open the LiveDeck window → **Keys**: click a key to edit its label, icon, colors and action, or an empty cell to add one. Changes reach the phone right away.
 
 ## Development
 See `AGENTS.md` for the map and commands, `docs/architecture.md` for how the parts connect.
 
 ## Credits
-Inspired by [PadNook](https://github.com/AgaresFX/PadNook) (MIT), a Windows macro pad. See `THIRD-PARTY-NOTICES.md`. LiveDeck is MIT licensed.
+Proudly developed by Jason Mello. Inspired by [PadNook](https://github.com/AgaresFX/PadNook) (MIT), a Windows macro pad. See `THIRD-PARTY-NOTICES.md`. LiveDeck is MIT licensed.
 
 ---
 

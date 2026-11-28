@@ -4,10 +4,12 @@ import {
   activeProfile,
   findKey,
   parseClientMsg,
+  validateProfile,
   type ClientMsg,
   type Config,
   type DesktopInfo,
   type LiveState,
+  type Profile,
   type ObsState,
   type ServerMsg,
 } from '@livedeck/shared';
@@ -39,6 +41,7 @@ export interface HubDeps {
   desktopSecret: string;
   desktopInfo: () => Promise<DesktopInfo>;
   setObs: (host: string, port: number, password?: string) => Promise<void>;
+  saveProfile: (profile: Profile) => void;
   log?: (msg: string) => void;
 }
 
@@ -140,6 +143,15 @@ export class Hub {
         if (!s.desktop) return;
         await this.d.setObs(m.host, m.port, m.password);
         return this.pushDesktopInfo();
+      case 'saveProfile': {
+        if (!s.desktop) return this.send(s, { t: 'saved', ok: false, error: 'Not allowed.' });
+        const error = validateProfile(m.profile);
+        if (error) return this.send(s, { t: 'saved', ok: false, error: `Not saved: ${error}.` });
+        this.d.saveProfile(m.profile);
+        this.send(s, { t: 'saved', ok: true });
+        this.broadcastProfile();
+        return;
+      }
     }
   }
 

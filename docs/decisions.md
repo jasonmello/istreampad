@@ -8,4 +8,6 @@
 - **2026-11-28: One key order for both orientations.** Keys flow into the grid in order, so portrait and landscape need no separate positions (PadNook stores both).
 - **2026-11-28: Pairing over the WebSocket.** No separate HTTP API; QR link carries the code in the hash so it never reaches server logs.
 - **2026-11-28: nut-js fork for hotkeys, as an optional dependency.** It covers Mac and Windows; if it fails to load, only hotkeys fail, with a clear message.
+- **2026-11-28: Editor saves as you type.** Edits show at once and are sent 250 ms after the last change; the agent validates the whole profile. No Save button, same as PadNook.
+- **2026-11-28: Credit line.** "Proudly developed by Jason Mello" on the desktop window and the pairing screen, in English like the rest of the UI.
 - **2026-11-28: Plain HTTP on the LAN.** No certificates for now. Cost: no Wake Lock or service worker on iOS, and the iOS home-screen app must pair once more (separate storage).

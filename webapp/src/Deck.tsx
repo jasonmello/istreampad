@@ -1,12 +1,12 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { cellSize, effectiveStyle, isKeyActive, placeKeys, sceneKey, type KeyDef } from '@livedeck/shared';
+import { cellSize, effectiveStyle, isKeyActive, placeKeys, sceneKey, type KeyDef, type KeyStyle } from '@livedeck/shared';
 import { KeyIcon, UiIcon } from './Icon';
 import { send } from './net';
 import { useDeck } from './store';
 
-const BACK_KEY_ID = '__back';
+export const BACK_KEY_ID = '__back';
 
-function useSize<T extends HTMLElement>() {
+export function useSize<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   useLayoutEffect(() => {
@@ -19,6 +19,24 @@ function useSize<T extends HTMLElement>() {
     return () => ro.disconnect();
   }, []);
   return [ref, size] as const;
+}
+
+/** Icon, label and state dot of a key. Shared by the deck and the editor. */
+export function KeyFace({ style, cell, dot }: { style: KeyStyle; cell: number; dot: boolean }) {
+  const labelSize = Math.max(11, Math.round(cell * 0.12));
+  return (
+    <>
+      <span className="key-icon">
+        <KeyIcon icon={style.icon} size={Math.round(cell * (style.label ? 0.34 : 0.46))} />
+      </span>
+      {style.label && (
+        <span className="key-label" style={{ fontSize: labelSize }}>
+          {style.label}
+        </span>
+      )}
+      {dot && <span className="key-dot" />}
+    </>
+  );
 }
 
 function KeyButton({ k, cell }: { k: KeyDef; cell: number }) {
@@ -35,7 +53,6 @@ function KeyButton({ k, cell }: { k: KeyDef; cell: number }) {
     if (!send({ t: 'press', keyId: k.id })) useDeck.getState().showToast('Not connected to the computer.');
   };
 
-  const labelSize = Math.max(11, Math.round(cell * 0.12));
   return (
     <button
       type="button"
@@ -54,15 +71,7 @@ function KeyButton({ k, cell }: { k: KeyDef; cell: number }) {
       aria-label={style.label}
       aria-pressed={k.kind === 'toggle' || k.indicator ? active : undefined}
     >
-      <span className="key-icon">
-        <KeyIcon icon={style.icon} size={Math.round(cell * (style.label ? 0.34 : 0.46))} />
-      </span>
-      {style.label && (
-        <span className="key-label" style={{ fontSize: labelSize }}>
-          {style.label}
-        </span>
-      )}
-      {active && k.indicator?.kind !== 'obsScene' && <span className="key-dot" />}
+      <KeyFace style={style} cell={cell} dot={active && k.indicator?.kind !== 'obsScene'} />
     </button>
   );
 }

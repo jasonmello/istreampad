@@ -33,7 +33,9 @@ System font stack (`--font`: SF on Apple, Segoe UI on Windows). Monospace (`--mo
 - **Status dot**: 7 px at top right. Green dim = online, amber = connecting, red = offline.
 - **Status pill**: bottom center, only when something is wrong. The deck shrinks so it never covers a key.
 - **Toast**: dark red, top center, 4 s.
-- **Desktop window**: cards on the left (pair, OBS, devices), a phone-shaped live preview on the right.
+- **Desktop window**: two tabs. *Keys* opens first once a device is paired; *Connect* (pair, OBS, devices, phone-shaped preview) opens first before that.
+- **Editor**: phone-shaped grid on the left, panel on the right. Empty cells are dashed `+` squares. The selected key gets a 2 px accent ring. Keys LiveDeck adds on its own (Back, OBS scenes) show at 60% opacity and cannot be selected. Panel sections: Type, Look, When pressed, Show state; small uppercase section titles.
+- **Credit**: "Proudly developed by Jason Mello", 12 px, muted, centered at the bottom of the desktop window and of the pairing screen.
 
 ## Motion
 One easing, `--ease: cubic-bezier(0.2, 0, 0, 1)`. Press 40 ms in, 120 ms out. Color changes 160 ms. Error shake 300 ms.

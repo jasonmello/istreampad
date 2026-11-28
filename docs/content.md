@@ -1,7 +1,7 @@
 # Adding to LiveDeck
 
 ## A key in the layout
-Until the editor exists, edit `config.json` in the data folder (see `docs/architecture.md`). The agent reloads it within a second and pushes it to every device. Schema: `shared/src/config.ts`. Example:
+Use the editor: desktop window → Keys. Hand edits to `config.json` in the data folder still work (see `docs/architecture.md`); the agent reloads it within a second and pushes it to every device. Schema: `shared/src/config.ts`. Example:
 
 ```json
 {
@@ -20,11 +20,12 @@ Until the editor exists, edit `config.json` in the data folder (see `docs/archit
 - Hotkeys: `["mod", "shift", "F9"]`. `mod` is Cmd on macOS and Ctrl on Windows. Names: `agent/src/core/hotkeys.ts`.
 
 ## A new action type
-1. Add the variant to `Action` in `shared/src/config.ts`.
-2. Handle it in `ActionRunner.run` in `agent/src/core/actions.ts`. If it touches the OS, add a method to `Platform` and implement it in `agent/src/core/nodePlatform.ts` and `agent/src/electron/main.ts`.
-3. Test it in `agent/test/core.test.ts`.
+1. Add the variant to `Action` in `shared/src/config.ts`, and accept it in `validateAction` (`shared/src/validate.ts`).
+2. Add it to the editor: `TYPES`, `blankAction` and the fields in `webapp/src/editor/ActionEditor.tsx`.
+3. Handle it in `ActionRunner.run` in `agent/src/core/actions.ts`. If it touches the OS, add a method to `Platform` and implement it in `agent/src/core/nodePlatform.ts` and `agent/src/electron/main.ts`.
+4. Test it in `agent/test/core.test.ts`.
 
 ## A new OBS command or indicator
-1. Command: add it to `ObsCommand` and `OBS_REQUESTS` (request names from the obs-websocket v5 protocol).
+1. Command: add it to `ObsCommand`, `OBS_REQUESTS` (request names from the obs-websocket v5 protocol), `OBS_COMMANDS` in `shared/src/validate.ts` and `OBS_LABELS` in the editor.
 2. Indicator: add a field to `ObsState` (`shared/src/state.ts`), fill it in `ObsBridge.refresh` and the matching event in `ObsBridge.listen` (`agent/src/core/obs.ts`), and add the case to `isIndicatorOn`.
 3. Teach `agent/test/fakeObs.ts` the new request or event and test it.
