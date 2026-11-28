@@ -14,7 +14,7 @@ export function PairScreen() {
     <main className="pair">
       <img src="/icon-192.png" alt="" width={72} height={72} />
       <h1>Connect to your computer</h1>
-      <p>Type the 6-digit code shown in LiveDeck on your computer, or scan its QR code with the camera.</p>
+      <p>Type the 6-digit code shown in iStreamPad on your computer, or scan its QR code with the camera.</p>
       <form
         onSubmit={(e) => {
           e.preventDefault();

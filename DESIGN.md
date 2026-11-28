@@ -1,4 +1,4 @@
-# LiveDeck design
+# iStreamPad design
 
 Taken from the code (`webapp/src/styles.css`, `shared/src/defaults.ts`). Change this file in the same PR as a design change.
 
@@ -34,7 +34,7 @@ System font stack (`--font`: SF on Apple, Segoe UI on Windows). Monospace (`--mo
 - **Status pill**: bottom center, only when something is wrong. The deck shrinks so it never covers a key.
 - **Toast**: dark red, top center, 4 s.
 - **Desktop window**: two tabs. *Keys* opens first once a device is paired; *Connect* (pair, OBS, devices, phone-shaped preview) opens first before that.
-- **Editor**: phone-shaped grid on the left, panel on the right. Empty cells are dashed `+` squares. The selected key gets a 2 px accent ring. Keys LiveDeck adds on its own (Back, OBS scenes) show at 60% opacity and cannot be selected. Panel sections: Type, Look, When pressed, Show state; small uppercase section titles.
+- **Editor**: phone-shaped grid on the left, panel on the right. Empty cells are dashed `+` squares. The selected key gets a 2 px accent ring. Keys iStreamPad adds on its own (Back, OBS scenes) show at 60% opacity and cannot be selected. Panel sections: Type, Look, When pressed, Show state; small uppercase section titles.
 - **Credit**: "Proudly developed by Jason Mello", 12 px, muted, centered at the bottom of the desktop window and of the pairing screen.
 
 ## Motion

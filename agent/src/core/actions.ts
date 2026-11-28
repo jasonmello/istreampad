@@ -1,6 +1,6 @@
 // Runs key actions. OBS goes through the bridge; everything that touches the OS
 // goes through a Platform, so Electron and the headless dev agent can differ.
-import type { Action, ObsCommand } from '@livedeck/shared';
+import type { Action, ObsCommand } from '@istreampad/shared';
 
 export interface Platform {
   /** App, file, folder or URL. */

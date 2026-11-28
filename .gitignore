@@ -11,4 +11,4 @@ release/
 *.key
 *.pem
 # local data of the headless dev agent
-.livedeck-data/
+.istreampad-data/

@@ -1,4 +1,4 @@
-// Draws the LiveDeck icons (PWA + tray) as PNG with no dependencies.
+// Draws the iStreamPad icons (PWA + tray) as PNG with no dependencies.
 // Mark: a 2x2 grid of rounded keys, the top-left one red (the "live" key).
 // Run: node scripts/make-icons.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';

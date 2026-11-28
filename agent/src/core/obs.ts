@@ -1,7 +1,7 @@
 // Connection to OBS Studio through obs-websocket v5 (built into OBS 28+).
 // Event-driven: we read the full state once on connect, then follow OBS events.
 import { EventEmitter } from 'node:events';
-import { EMPTY_OBS, type ObsState } from '@livedeck/shared';
+import { EMPTY_OBS, type ObsState } from '@istreampad/shared';
 
 /** The subset of obs-websocket-js we use; tests pass a fake. */
 export interface ObsClient {

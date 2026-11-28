@@ -153,7 +153,7 @@ export function Desktop() {
     <div className="desktop">
       <header className="desk-head">
         <img src="/icon-192.png" alt="" width={28} height={28} />
-        <h1>LiveDeck</h1>
+        <h1>iStreamPad</h1>
         <span className={`dot ${status === 'online' ? 'on' : ''}`} title={status} />
         <nav className="tabs" role="tablist">
           <button type="button" role="tab" aria-selected={current === 'keys'} className={current === 'keys' ? 'on' : ''} onClick={() => setTab('keys')}>

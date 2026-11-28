@@ -1,6 +1,6 @@
 {
-  "name": "LiveDeck",
-  "short_name": "LiveDeck",
+  "name": "iStreamPad",
+  "short_name": "iStreamPad",
   "description": "Stream controller for OBS Studio",
   "start_url": "/",
   "scope": "/",

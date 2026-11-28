@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
-import type { ServerMsg } from '@livedeck/shared';
+import type { ServerMsg } from '@istreampad/shared';
 import { startAgent, type RunningAgent } from '../src/core/agent';
 import { FakeObs } from './fakeObs';
 
@@ -15,10 +15,10 @@ const secrets = new Map<string, string>();
 let agentToken = '';
 
 beforeAll(async () => {
-  dir = mkdtempSync(join(tmpdir(), 'livedeck-e2e-'));
+  dir = mkdtempSync(join(tmpdir(), 'istreampad-e2e-'));
   const web = join(dir, 'web');
   mkdirSync(web);
-  writeFileSync(join(web, 'index.html'), '<!doctype html><title>LiveDeck</title>');
+  writeFileSync(join(web, 'index.html'), '<!doctype html><title>iStreamPad</title>');
   agent = await startAgent({
     dataDir: join(dir, 'data'),
     webRoot: web,
@@ -67,7 +67,7 @@ describe('agent end to end', () => {
   it('serves the webapp shell', async () => {
     const r = await fetch(`http://127.0.0.1:${agent.port}/some/route`);
     expect(r.status).toBe(200);
-    expect(await r.text()).toContain('LiveDeck');
+    expect(await r.text()).toContain('iStreamPad');
     expect((await fetch(`http://127.0.0.1:${agent.port}/../../etc/passwd.txt`)).status).toBe(404);
   });
 

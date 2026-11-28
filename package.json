@@ -1,5 +1,5 @@
 {
-  "name": "livedeck",
+  "name": "istreampad",
   "private": true,
   "version": "0.1.0",
   "license": "GPL-3.0-or-later",
@@ -13,6 +13,8 @@
   "scripts": {
     "dev": "npm run build -w webapp && npm run dev -w agent",
     "dev:web": "npm run dev -w webapp",
+    "demo:obs": "node scripts/demo-obs.mjs",
+    "screenshots": "npm run build -w webapp && electron scripts/screenshots.mjs",
     "build": "npm run build -w webapp && npm run build -w agent",
     "start": "npm run build && npm run start -w agent",
     "dist": "npm run build && npm run dist -w agent",
@@ -22,8 +24,10 @@
     "check": "npm run typecheck && npm test && npm run docs:check"
   },
   "devDependencies": {
+    "@msgpack/msgpack": "^2.8.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "ws": "^8.23.1"
   },
   "engines": {
     "node": ">=24"

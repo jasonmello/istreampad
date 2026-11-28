@@ -1,5 +1,5 @@
 import { icons } from 'lucide-react';
-import type { IconRef } from '@livedeck/shared';
+import type { IconRef } from '@istreampad/shared';
 
 export function KeyIcon({ icon, size }: { icon?: IconRef; size: number }) {
   if (!icon) return null;

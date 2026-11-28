@@ -70,7 +70,7 @@ function electronPlatform(): Platform {
     async pressKeys(keys) {
       if (process.platform === 'darwin' && !systemPreferences.isTrustedAccessibilityClient(false)) {
         systemPreferences.isTrustedAccessibilityClient(true); // shows the macOS prompt
-        throw new Error('Allow LiveDeck in System Settings → Privacy & Security → Accessibility, then try again.');
+        throw new Error('Allow iStreamPad in System Settings → Privacy & Security → Accessibility, then try again.');
       }
       await pressKeys(keys);
     },
@@ -98,7 +98,7 @@ function openWindow(): void {
     height: 720,
     minWidth: 640,
     minHeight: 480,
-    title: 'LiveDeck',
+    title: 'iStreamPad',
     backgroundColor: '#0f1012',
     webPreferences: { contextIsolation: true, sandbox: true },
   });
@@ -116,10 +116,10 @@ function buildTray(): void {
   const icon = nativeImage.createFromPath(res(process.platform === 'darwin' ? 'trayTemplate.png' : 'tray.png'));
   if (process.platform === 'darwin') icon.setTemplateImage(true);
   tray = new Tray(icon);
-  tray.setToolTip('LiveDeck');
+  tray.setToolTip('iStreamPad');
   const menu = () =>
     Menu.buildFromTemplate([
-      { label: 'Open LiveDeck (pair a phone, OBS settings)', click: openWindow },
+      { label: 'Open iStreamPad (pair a phone, OBS settings)', click: openWindow },
       { type: 'separator' },
       {
         label: 'Start with the computer',
@@ -129,7 +129,7 @@ function buildTray(): void {
       },
       { label: 'Open data folder', click: () => void shell.openPath(app.getPath('userData')) },
       { type: 'separator' },
-      { label: 'Quit LiveDeck', click: () => app.quit() },
+      { label: 'Quit iStreamPad', click: () => app.quit() },
     ]);
   // Left click opens the window; right click shows the menu (rebuilt so the checkbox is current).
   tray.on('click', openWindow);
@@ -158,7 +158,7 @@ if (!app.requestSingleInstanceLock()) {
       platform: electronPlatform(),
       secrets: secretsBox(),
       makeObsClient: await createObsClient(),
-      log: (m) => console.log(`[livedeck] ${m}`),
+      log: (m) => console.log(`[istreampad] ${m}`),
     });
     buildTray();
     // First run: show the pairing window right away.

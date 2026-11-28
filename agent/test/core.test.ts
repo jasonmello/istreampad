@@ -12,7 +12,7 @@ import { FakeObs } from './fakeObs';
 
 const dirs: string[] = [];
 const tmp = () => {
-  const d = mkdtempSync(join(tmpdir(), 'livedeck-'));
+  const d = mkdtempSync(join(tmpdir(), 'istreampad-'));
   dirs.push(d);
   return d;
 };

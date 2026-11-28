@@ -2,11 +2,11 @@
 
 ## PadNook
 
-LiveDeck adapts ideas and small pieces from [PadNook](https://github.com/AgaresFX/PadNook):
+iStreamPad adapts ideas and small pieces from [PadNook](https://github.com/AgaresFX/PadNook):
 the config model (profiles, pages, keys on a grid), the grid placement idea (`shared/src/layout.ts`),
 the LAN-only address filter (`agent/src/core/lan.ts`), the pairing flow (`agent/src/core/pairing.ts`),
 the list of OBS actions and states, and the color palette (`webapp/src/styles.css`).
-All of it was rewritten in TypeScript for LiveDeck, which is licensed under GPL-3.0-or-later (see `LICENSE`). PadNook is distributed under this license, which still applies to the parts adapted from it:
+All of it was rewritten in TypeScript for iStreamPad, which is licensed under GPL-3.0-or-later (see `LICENSE`). PadNook is distributed under this license, which still applies to the parts adapted from it:
 
 ```
 MIT License

@@ -1,6 +1,6 @@
 // Editor selection and the "edit, show at once, save shortly after" loop.
 import { create } from 'zustand';
-import type { Profile } from '@livedeck/shared';
+import type { Profile } from '@istreampad/shared';
 import { send } from '../net';
 import { useDeck } from '../store';
 

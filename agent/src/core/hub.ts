@@ -12,7 +12,7 @@ import {
   type Profile,
   type ObsState,
   type ServerMsg,
-} from '@livedeck/shared';
+} from '@istreampad/shared';
 import type { ActionRunner } from './actions';
 import type { JsonFile } from './jsonFile';
 import type { Pairing } from './pairing';

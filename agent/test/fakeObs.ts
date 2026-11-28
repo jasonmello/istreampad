@@ -1,6 +1,6 @@
 import type { ObsClient } from '../src/core/obs';
 
-/** In-memory OBS that answers the requests LiveDeck uses and emits events like OBS does. */
+/** In-memory OBS that answers the requests iStreamPad uses and emits events like OBS does. */
 export class FakeObs {
   streaming = false;
   recording = false;

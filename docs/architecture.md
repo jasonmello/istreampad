@@ -1,7 +1,7 @@
 # Architecture
 
 ```
-phone / tablet (PWA)  ──Wi-Fi──>  LiveDeck agent (Electron, Mac or Windows)  ──>  OBS Studio (obs-websocket v5)
+phone / tablet (PWA)  ──Wi-Fi──>  iStreamPad agent (Electron, Mac or Windows)  ──>  OBS Studio (obs-websocket v5)
    webapp/                          agent/src/core + agent/src/electron            keyboard, apps, sounds
 ```
 
@@ -24,4 +24,4 @@ phone / tablet (PWA)  ──Wi-Fi──>  LiveDeck agent (Electron, Mac or Windo
 - **Editing**: the editor (desktop window, Keys tab) changes the profile in memory with the pure functions in `shared/src/edit.ts`, shows it at once, and sends `saveProfile` 250 ms after the last change. The agent runs `validateProfile`, saves `config.json`, answers `saved`, and pushes `profile` to every device.
 
 ## Data folder
-Electron: `app.getPath('userData')` (`~/Library/Application Support/LiveDeck`, `%APPDATA%\LiveDeck`). Headless: `.livedeck-data/` in the repo. Files: `config.json` (profiles, port, OBS host/port), `security.json` (devices, token hashes), `state.json` (toggle states), `secrets.json` (encrypted OBS password; `secrets.dev.json` in plain text for headless).
+Electron: `app.getPath('userData')` (`~/Library/Application Support/iStreamPad`, `%APPDATA%\iStreamPad`). Headless: `.istreampad-data/` in the repo. Files: `config.json` (profiles, port, OBS host/port), `security.json` (devices, token hashes), `state.json` (toggle states), `secrets.json` (encrypted OBS password; `secrets.dev.json` in plain text for headless).

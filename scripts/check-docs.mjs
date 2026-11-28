@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const docs = ['AGENTS.md', 'DESIGN.md', 'README.md', ...readdirSync(join(root, 'docs')).map((f) => `docs/${f}`)].filter((f) =>
+const docs = ['AGENTS.md', 'DESIGN.md', 'README.md', ...readdirSync(join(root, 'docs')).filter((f) => f.endsWith('.md')).map((f) => `docs/${f}`)].filter((f) =>
   existsSync(join(root, f)),
 );
 
@@ -17,7 +17,7 @@ const scripts = {
 };
 const TOP = new Set(['agent', 'webapp', 'shared', 'docs', 'scripts', '.github']);
 // Build output and local data are not in the repo; docs may name them.
-const GENERATED = /(^|\/)(dist|node_modules|\.livedeck-data)(\/|$)/;
+const GENERATED = /(^|\/)(dist|node_modules|\.istreampad-data)(\/|$)/;
 const FILE_EXT = /\.(ts|tsx|mjs|js|json|md|css|html|yml|webmanifest|png)$/;
 
 const problems = [];
