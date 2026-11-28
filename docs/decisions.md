@@ -1,0 +1,11 @@
+# Decisions
+
+- **2026-11-28: New TypeScript app instead of a PadNook fork.** PadNook (MIT) is Windows-only C#/.NET; we need Mac and Windows. We reuse its ideas and a few small pieces, credited in `THIRD-PARTY-NOTICES.md`.
+- **2026-11-28: Electron for the agent.** One language end to end (TypeScript), tray and `safeStorage` on both OSes. Tauri would be smaller but adds Rust.
+- **2026-11-28: Core without Electron.** `agent/src/core` runs in plain Node, so tests and `npm run dev` need no Electron window.
+- **2026-11-28: MVP scope is OBS + shortcuts.** In: OBS (stream, record, pause, replay, scenes, mute, virtual cam) with live state, hotkeys, open app/URL, soundboard, sequences, folders, toggles, QR pairing. Out for now: Twitch, Streamlabs, sliders, timers, plugins, automatic profiles per app, auto-update, code signing, the visual editor.
+- **2026-11-28: OBS through events, not polling.** obs-websocket v5 pushes state changes; we read everything once on connect.
+- **2026-11-28: One key order for both orientations.** Keys flow into the grid in order, so portrait and landscape need no separate positions (PadNook stores both).
+- **2026-11-28: Pairing over the WebSocket.** No separate HTTP API; QR link carries the code in the hash so it never reaches server logs.
+- **2026-11-28: nut-js fork for hotkeys, as an optional dependency.** It covers Mac and Windows; if it fails to load, only hotkeys fail, with a clear message.
+- **2026-11-28: Plain HTTP on the LAN.** No certificates for now. Cost: no Wake Lock or service worker on iOS, and the iOS home-screen app must pair once more (separate storage).
