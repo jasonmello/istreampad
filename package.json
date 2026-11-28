@@ -1,7 +1,7 @@
 {
   "name": "istreampad",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "GPL-3.0-or-later",
   "description": "Turn a phone or tablet into a stream controller for OBS Studio, on Mac and Windows.",
   "type": "module",
