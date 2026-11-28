@@ -1,0 +1,24 @@
+{
+  "name": "livedeck",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Turn a phone or tablet into a stream controller for OBS Studio, on Mac and Windows.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": ["shared", "agent", "webapp"],
+  "scripts": {
+    "dev": "npm run build -w webapp && npm run dev -w agent",
+    "dev:web": "npm run dev -w webapp",
+    "build": "npm run build -w webapp && npm run build -w agent",
+    "start": "npm run build && npm run start -w agent",
+    "typecheck": "tsc -p shared --noEmit && tsc -p agent --noEmit && tsc -p webapp --noEmit",
+    "test": "vitest run",
+    "docs:check": "node scripts/check-docs.mjs",
+    "check": "npm run typecheck && npm test && npm run docs:check"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": { "node": ">=24" }
+}
