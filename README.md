@@ -1,14 +1,10 @@
 # iStreamPad
 
+<p align="center"><img src="docs/banner.jpg" alt="iStreamPad: your stream, in your hands. Turn your phone into an OBS controller. Free, no account, just your Wi-Fi. Mac and Windows; iPhone, iPad and Android." width="100%"></p>
+
 Turn the phone or tablet you already own into a stream controller for **OBS Studio**. Go live, record, switch scenes, mute the mic, save a replay, fire keyboard shortcuts and sounds, from a grid of keys on an iPhone, iPad or Android, over your home Wi-Fi. Runs on **Mac and Windows**. No cloud, no account.
 
 [Português](#português) · [Español](#español)
-
-<p align="center">
-  <img src="docs/screenshots/phone-deck.png" alt="iStreamPad on an iPhone: LIVE and REC keys in red, the Camera scene on air in blue, the mic muted" width="260">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/phone-scenes.png" alt="The All scenes folder: one key per OBS scene, the current one in blue" width="260">
-</p>
 
 > Status: early MVP. Installers are not code-signed yet, so Mac and Windows ask for one extra click the first time (below).
 
@@ -21,6 +17,12 @@ Turn the phone or tablet you already own into a stream controller for **OBS Stud
 - **Private by design**: the phone pairs with a QR code and a 6-digit code; only devices on your home network can connect; the OBS password stays encrypted on your computer.
 
 ## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/phone-deck.png" alt="iStreamPad on an iPhone: LIVE and REC keys in red, the Camera scene on air in blue, the mic muted" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/screenshots/phone-scenes.png" alt="The All scenes folder: one key per OBS scene, the current one in blue" width="260">
+</p>
 
 **Edit keys on the computer.** Click a key to change its label, icon, colors, action and the state that lights it up; click a `+` to add one.
 
