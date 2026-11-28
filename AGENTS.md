@@ -18,6 +18,7 @@ Turns a phone or tablet into a stream controller for OBS Studio. A desktop agent
 - `npm run dev`: builds the webapp, starts the headless agent on port 8765, prints the desktop URL and the pairing code.
 - `npm run dev:web`: webapp with hot reload on Vite (needs `npm run dev` running for `/ws`).
 - `npm start`: builds everything and opens the Electron app.
+- `npm run dist`: installer for the current OS in `release/dist` (`agent/scripts/stage.mjs` then electron-builder with `agent/electron-builder.config.cjs`). CI builds both in `.github/workflows/release.yml`; a tag `v*` publishes a Release.
 - `node scripts/make-icons.mjs`: redraws the PNG icons.
 
 ## Rules that do not break
@@ -28,7 +29,7 @@ Turns a phone or tablet into a stream controller for OBS Studio. A desktop agent
 - Everything in English. Product text follows the voice in `DESIGN.md`.
 
 ## Not verified yet
-- Real OBS (only the fake OBS in tests), Windows, nut-js hotkeys on a real Mac with Accessibility permission, sound playback, iPhone home-screen install. Packaging (`electron-builder`) is not set up.
+- Real OBS (only the fake OBS in tests), the Windows installer on a real PC, nut-js hotkeys on a real Mac with Accessibility permission, sound playback, iPhone home-screen install. Installers are not code-signed.
 
 ## Before X, read Y
 | Before | Read |

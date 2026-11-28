@@ -10,7 +10,8 @@
   "scripts": {
     "dev": "tsx src/headless.ts",
     "build": "node build.mjs",
-    "start": "electron ."
+    "start": "electron .",
+    "dist": "node scripts/stage.mjs && electron-builder --config electron-builder.config.cjs --publish never"
   },
   "dependencies": {
     "@livedeck/shared": "*",
@@ -26,6 +27,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/ws": "^8.18.2",
     "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "tsx": "^4.23.15"
   }
