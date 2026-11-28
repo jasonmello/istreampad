@@ -7,7 +7,9 @@ Turns a phone or tablet into a stream controller for OBS Studio. A desktop agent
 - `agent/src/core/`: everything that is not Electron. `agent.ts` wires it; `hub.ts` handles messages; `server.ts` serves HTTP + `/ws`; `pairing.ts`, `lan.ts`, `obs.ts`, `actions.ts`, `hotkeys.ts`.
 - `agent/src/electron/main.ts`: tray, desktop window, encrypted secrets, sound player.
 - `agent/src/headless.ts`: same core without Electron, for development.
-- `webapp/src/`: React deck (`Deck.tsx`), pairing (`Pair.tsx`), desktop window (`Desktop.tsx`), socket (`net.ts`), state (`store.ts`).
+- `webapp/src/`: React deck (`Deck.tsx`), pairing (`Pair.tsx`), desktop window (`Desktop.tsx`, tabs Keys and Connect), socket (`net.ts`), state (`store.ts`).
+- `webapp/src/editor/`: visual key editor (`Editor.tsx` grid, `KeyPanel.tsx`, `ActionEditor.tsx`, `state.ts` saves edits).
+- `shared/src/edit.ts` (pure profile edits) and `shared/src/validate.ts` (`validateProfile`, run by the agent before saving).
 - Tests: `shared/test/`, `agent/test/` (`fakeObs.ts` is an in-memory OBS).
 
 ## Commands
@@ -22,7 +24,7 @@ Turns a phone or tablet into a stream controller for OBS Studio. A desktop agent
 - Secrets (OBS password) stay on the computer, encrypted with Electron `safeStorage`; never sent to devices, never in config.json.
 - The server accepts loopback and private-network addresses only, and WebSocket upgrades only from its own origin.
 - Desktop-only messages need a loopback connection plus the per-run desktop secret.
-- Validate every incoming message with `parseClientMsg` before use.
+- Validate every incoming message with `parseClientMsg` before use, and every saved profile with `validateProfile`.
 - Everything in English. Product text follows the voice in `DESIGN.md`.
 
 ## Not verified yet

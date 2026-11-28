@@ -1,6 +1,7 @@
 // The desktop window: pair a device, OBS connection, paired devices, and a live preview of the deck.
 import { useEffect, useState } from 'react';
 import { Deck } from './Deck';
+import { Editor } from './editor/Editor';
 import { UiIcon } from './Icon';
 import { send } from './net';
 import { useDeck } from './store';
@@ -141,28 +142,46 @@ function DevicesCard() {
   );
 }
 
+export const CREDIT = 'Proudly developed by Jason Mello';
+
 export function Desktop() {
   const status = useDeck((s) => s.status);
+  const hasDevices = useDeck((s) => (s.desktopInfo?.devices.length ?? 0) > 0);
+  const [tab, setTab] = useState<'keys' | 'connect' | null>(null);
+  const current = tab ?? (hasDevices ? 'keys' : 'connect');
   return (
     <div className="desktop">
       <header className="desk-head">
         <img src="/icon-192.png" alt="" width={28} height={28} />
         <h1>LiveDeck</h1>
         <span className={`dot ${status === 'online' ? 'on' : ''}`} title={status} />
+        <nav className="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected={current === 'keys'} className={current === 'keys' ? 'on' : ''} onClick={() => setTab('keys')}>
+            Keys
+          </button>
+          <button type="button" role="tab" aria-selected={current === 'connect'} className={current === 'connect' ? 'on' : ''} onClick={() => setTab('connect')}>
+            Connect
+          </button>
+        </nav>
       </header>
-      <div className="desk-body">
-        <div className="desk-cards">
-          <PairCard />
-          <ObsCard />
-          <DevicesCard />
-        </div>
-        <div className="desk-preview">
-          <div className="fact-label">Preview: works like the phone</div>
-          <div className="phone">
-            <Deck />
+      {current === 'keys' ? (
+        <Editor />
+      ) : (
+        <div className="desk-body">
+          <div className="desk-cards">
+            <PairCard />
+            <ObsCard />
+            <DevicesCard />
+          </div>
+          <div className="desk-preview">
+            <div className="fact-label">Preview: works like the phone</div>
+            <div className="phone">
+              <Deck />
+            </div>
           </div>
         </div>
-      </div>
+      )}
+      <footer className="credit">{CREDIT}</footer>
     </div>
   );
 }

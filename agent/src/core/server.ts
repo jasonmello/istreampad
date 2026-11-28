@@ -3,6 +3,7 @@ import { createReadStream, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { WebSocketServer } from 'ws';
+import { MAX_PROFILE_MESSAGE } from '@livedeck/shared';
 import type { Hub } from './hub';
 import { isLocalAddress, isLoopback } from './lan';
 
@@ -84,7 +85,7 @@ export async function startServer(opts: { port: number; webRoot: string; hub: Hu
       .pipe(res);
   });
 
-  const wss = new WebSocketServer({ noServer: true, maxPayload: 64 * 1024 });
+  const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_PROFILE_MESSAGE });
   server.on('upgrade', (req, socket, head) => {
     const remote = req.socket.remoteAddress;
     if (!isLocalAddress(remote) || !sameOrigin(req) || (req.url ?? '').split('?')[0] !== '/ws') {

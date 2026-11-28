@@ -12,6 +12,7 @@ let agent: RunningAgent;
 let dir: string;
 const fake = new FakeObs();
 const secrets = new Map<string, string>();
+let agentToken = '';
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'livedeck-e2e-'));
@@ -83,6 +84,7 @@ describe('agent end to end', () => {
 
     phone.send({ t: 'pair', code: agent.pairing.current().code, deviceName: 'iPhone' });
     const { token } = await phone.next('paired');
+    agentToken = token;
     expect((await phone.next('profile')).profile.name).toBe('Streaming');
     await phone.next('state', (m) => m.state.obs.connected);
 
@@ -128,6 +130,24 @@ describe('agent end to end', () => {
     expect(info.code).toMatch(/^\d{6}$/);
     expect(info.qr).toMatch(/^data:image\/png;base64,/);
     expect(info.devices.map((d) => d.name)).toContain('iPhone');
+
+    // The editor saves a profile; the phone gets it; a broken one is refused.
+    const listener = await client();
+    listener.send({ t: 'hello', token: agentToken });
+    const before = (await listener.next('profile')).profile;
+    const edited = { ...before, pages: before.pages.map((pg) => (pg.id === 'main' ? { ...pg, keys: pg.keys.filter((k) => k.id !== 'vcam') } : pg)) };
+    desk.send({ t: 'saveProfile', profile: edited });
+    expect(await desk.next('saved')).toEqual({ t: 'saved', ok: true });
+    const pushed = (await listener.next('profile')).profile;
+    expect(pushed.pages[0]!.keys.map((k) => k.id)).not.toContain('vcam');
+    desk.send({ t: 'saveProfile', profile: { ...edited, homePageId: 'nowhere' } });
+    expect(await desk.next('saved')).toMatchObject({ ok: false, error: expect.stringMatching(/home page/) });
+    listener.send({ t: 'press', keyId: 'vcam' });
+    expect(await listener.next('result')).toMatchObject({ ok: false });
+    // A phone cannot save.
+    listener.send({ t: 'saveProfile', profile: before });
+    expect(await listener.next('saved')).toMatchObject({ ok: false, error: 'Not allowed.' });
+    listener.ws.close();
 
     desk.send({ t: 'setObs', host: '127.0.0.1', port: 4455, password: 'pw' });
     const after = await desk.next('desktopInfo', (m) => m.info.obs.hasPassword);

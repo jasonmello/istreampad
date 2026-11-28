@@ -77,6 +77,15 @@ export async function startAgent(o: AgentOptions) {
         obs: { ...config.get().obs, hasPassword: !!o.secrets.get('obsPassword') },
       };
     },
+    saveProfile: (profile) => {
+      const c = config.get();
+      const exists = c.profiles.some((x) => x.id === profile.id);
+      config.set({
+        ...c,
+        profiles: exists ? c.profiles.map((x) => (x.id === profile.id ? profile : x)) : [...c.profiles, profile],
+        activeProfileId: profile.id,
+      });
+    },
     setObs: async (host, p, password) => {
       config.set({ ...config.get(), obs: { host: host.trim() || '127.0.0.1', port: p } });
       if (password !== undefined) o.secrets.set('obsPassword', password || undefined);

@@ -31,7 +31,9 @@ export type ClientMsg =
   | { t: 'desktop'; secret: string }
   | { t: 'newCode' }
   | { t: 'revoke'; deviceId: string }
-  | { t: 'setObs'; host: string; port: number; password?: string };
+  | { t: 'setObs'; host: string; port: number; password?: string }
+  /** Desktop editor: replace the active profile (validated by the agent). */
+  | { t: 'saveProfile'; profile: Profile };
 
 export type ServerMsg =
   | { t: 'needPair' }
@@ -43,13 +45,18 @@ export type ServerMsg =
   /** Ask the device that pressed a key to change page (`back`, `home` or a page id). */
   | { t: 'nav'; to: string }
   | { t: 'desktopInfo'; info: DesktopInfo }
-  | { t: 'error'; message: string };
+  | { t: 'error'; message: string }
+  /** Answer to saveProfile. */
+  | { t: 'saved'; ok: boolean; error?: string };
 
 const isStr = (v: unknown, max = 512): v is string => typeof v === 'string' && v.length <= max;
 
 /** Validates an incoming message. Returns null for anything malformed. */
+export const MAX_MESSAGE = 16_384;
+export const MAX_PROFILE_MESSAGE = 1_000_000;
+
 export function parseClientMsg(raw: string): ClientMsg | null {
-  if (raw.length > 16_384) return null;
+  if (raw.length > MAX_PROFILE_MESSAGE) return null;
   let m: unknown;
   try {
     m = JSON.parse(raw);
@@ -58,6 +65,9 @@ export function parseClientMsg(raw: string): ClientMsg | null {
   }
   if (!m || typeof m !== 'object') return null;
   const o = m as Record<string, unknown>;
+  // Only the editor may send big messages; the profile is checked by validateProfile.
+  if (o.t === 'saveProfile') return o.profile && typeof o.profile === 'object' ? { t: 'saveProfile', profile: o.profile as Profile } : null;
+  if (raw.length > MAX_MESSAGE) return null;
   switch (o.t) {
     case 'hello':
       return o.token === undefined || isStr(o.token) ? { t: 'hello', token: o.token as string | undefined } : null;

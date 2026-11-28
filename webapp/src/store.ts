@@ -116,6 +116,9 @@ export const useDeck = create<DeckStore>((set, get) => ({
       case 'error':
         get().showToast(m.message);
         return;
+      case 'saved':
+        if (!m.ok) get().showToast(m.error ?? 'Not saved.');
+        return;
     }
   },
 }));
