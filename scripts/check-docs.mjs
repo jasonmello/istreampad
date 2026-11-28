@@ -2,8 +2,9 @@
 // Checks `backticked` paths in the agent map, DESIGN.md, README.md and docs/.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const docs = ['AGENTS.md', 'DESIGN.md', 'README.md', ...readdirSync(join(root, 'docs')).map((f) => `docs/${f}`)].filter((f) =>
   existsSync(join(root, f)),
 );
@@ -15,6 +16,8 @@ const scripts = {
   agent: Object.keys(pkg('agent/package.json').scripts ?? {}),
 };
 const TOP = new Set(['agent', 'webapp', 'shared', 'docs', 'scripts', '.github']);
+// Build output and local data are not in the repo; docs may name them.
+const GENERATED = /(^|\/)(dist|node_modules|\.livedeck-data)(\/|$)/;
 const FILE_EXT = /\.(ts|tsx|mjs|js|json|md|css|html|yml|webmanifest|png)$/;
 
 const problems = [];
@@ -37,7 +40,7 @@ for (const doc of docs) {
       if (/[\s*{}<>()]/.test(p) || /^https?:/.test(p)) continue;
       const first = p.split('/')[0];
       const looksLikeRepoPath = (p.includes('/') && TOP.has(first)) || (!p.includes('/') && FILE_EXT.test(p) && existsSync(join(root, p)));
-      if (!looksLikeRepoPath) continue;
+      if (!looksLikeRepoPath || GENERATED.test(p)) continue;
       if (!existsSync(join(root, p))) problems.push(`${doc}:${i + 1} path not found: ${p}`);
     }
   });
