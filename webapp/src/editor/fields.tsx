@@ -1,7 +1,7 @@
 // Small form controls for the editor panel.
 import { icons } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
-import type { IconRef } from '@livedeck/shared';
+import type { IconRef } from '@istreampad/shared';
 
 export function Field({ label, children, wide }: { label: string; children: ReactNode; wide?: boolean }) {
   return (

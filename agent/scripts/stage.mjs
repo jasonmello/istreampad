@@ -22,7 +22,7 @@ writeFileSync(
   join(stage, 'package.json'),
   JSON.stringify(
     {
-      name: 'livedeck',
+      name: 'istreampad',
       productName: pkg.productName,
       version: pkg.version,
       description: 'Turn a phone or tablet into a stream controller for OBS Studio.',

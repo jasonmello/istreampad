@@ -1,9 +1,9 @@
 // One WebSocket to the agent, reconnecting on its own. The last layout stays on screen while offline.
 import { parseHash } from './hash';
-import type { ClientMsg, ServerMsg } from '@livedeck/shared';
+import type { ClientMsg, ServerMsg } from '@istreampad/shared';
 import { storage, useDeck } from './store';
 
-const DESKTOP_KEY = 'livedeck.desktop';
+const DESKTOP_KEY = 'istreampad.desktop';
 let ws: WebSocket | null = null;
 let retry = 0;
 let pendingPairCode: string | null = null;

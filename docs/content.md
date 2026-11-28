@@ -1,4 +1,4 @@
-# Adding to LiveDeck
+# Adding to iStreamPad
 
 ## A key in the layout
 Use the editor: desktop window → Keys. Hand edits to `config.json` in the data folder still work (see `docs/architecture.md`); the agent reloads it within a second and pushes it to every device. Schema: `shared/src/config.ts`. Example:

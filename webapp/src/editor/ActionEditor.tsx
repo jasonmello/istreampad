@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { Action, Indicator, ObsCommand, Profile } from '@livedeck/shared';
+import type { Action, Indicator, ObsCommand, Profile } from '@istreampad/shared';
 import { useDeck } from '../store';
 import { Field, HotkeyField } from './fields';
 

@@ -4,15 +4,15 @@ const electronVersion = require('electron/package.json').version;
 const { version } = require('./package.json');
 
 module.exports = {
-  appId: 'dev.jasonmello.livedeck',
-  productName: 'LiveDeck',
+  appId: 'dev.jasonmello.istreampad',
+  productName: 'iStreamPad',
   copyright: 'Copyright © 2026 Jason Mello. GPL-3.0-or-later.',
   electronVersion,
   npmRebuild: false, // nut-js ships prebuilt N-API binaries
   directories: { app: '../release/stage', output: '../release/dist', buildResources: 'assets' },
   asar: true,
   asarUnpack: ['**/*.node'],
-  artifactName: 'LiveDeck-${version}-${os}-${arch}.${ext}',
+  artifactName: 'iStreamPad-${version}-${os}-${arch}.${ext}',
   mac: {
     target: [{ target: 'dmg', arch: ['arm64', 'x64'] }],
     category: 'public.app-category.video',
@@ -21,10 +21,10 @@ module.exports = {
     hardenedRuntime: false, // only needed for notarization, which needs a paid Apple certificate
     extendInfo: {
       LSUIElement: true, // tray app: no Dock icon
-      NSAppleEventsUsageDescription: 'LiveDeck sends keyboard shortcuts you set on your keys.',
+      NSAppleEventsUsageDescription: 'iStreamPad sends keyboard shortcuts you set on your keys.',
     },
   },
-  dmg: { title: `LiveDeck ${version}` },
+  dmg: { title: `iStreamPad ${version}` },
   win: {
     target: [{ target: 'nsis', arch: ['x64'] }],
     icon: 'assets/icon.png',
@@ -32,7 +32,7 @@ module.exports = {
   nsis: {
     oneClick: true,
     perMachine: false, // installs for the current user, no admin prompt
-    artifactName: 'LiveDeck-Setup-${version}.${ext}',
-    shortcutName: 'LiveDeck',
+    artifactName: 'iStreamPad-Setup-${version}.${ext}',
+    shortcutName: 'iStreamPad',
   },
 };

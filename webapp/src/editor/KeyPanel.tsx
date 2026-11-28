@@ -1,4 +1,4 @@
-import { duplicateKey, moveKey, removeKey, renamePage, setKeyKind, updateKey, type Indicator, type KeyDef, type KeyStyle, type Profile } from '@livedeck/shared';
+import { duplicateKey, moveKey, removeKey, renamePage, setKeyKind, updateKey, type Indicator, type KeyDef, type KeyStyle, type Profile } from '@istreampad/shared';
 import { useDeck } from '../store';
 import { ActionEditor, NameField, suggestIndicator } from './ActionEditor';
 import { ColorField, Field, IconField, Segmented } from './fields';

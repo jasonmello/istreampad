@@ -1,5 +1,5 @@
 // Headless dev agent: the same core as the desktop app, without Electron (no tray, no encryption).
-// `npm run dev` from the repo root. Data goes to .livedeck-data/ in the repo.
+// `npm run dev` from the repo root. Data goes to .istreampad-data/ in the repo.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,7 +9,7 @@ import { createObsClient } from './core/obs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = resolve(here, '../..');
-const dataDir = process.env.LIVEDECK_DATA ?? join(repo, '.livedeck-data');
+const dataDir = process.env.ISTREAMPAD_DATA ?? join(repo, '.istreampad-data');
 const webRoot = join(repo, 'webapp/dist');
 
 if (!existsSync(join(webRoot, 'index.html'))) {
@@ -47,11 +47,11 @@ const agent = await startAgent({
   platform: nodePlatform(),
   secrets,
   makeObsClient: await createObsClient(),
-  log: (m) => console.log(`[livedeck] ${m}`),
+  log: (m) => console.log(`[istreampad] ${m}`),
 });
 
-console.log(`[livedeck] Desktop page (pairing code, QR, OBS settings): ${agent.desktopUrl()}`);
-console.log(`[livedeck] Pairing code: ${agent.pairing.current().code}`);
+console.log(`[istreampad] Desktop page (pairing code, QR, OBS settings): ${agent.desktopUrl()}`);
+console.log(`[istreampad] Pairing code: ${agent.pairing.current().code}`);
 
 const quit = async () => {
   await agent.stop();

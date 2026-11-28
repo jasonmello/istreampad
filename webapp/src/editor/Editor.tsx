@@ -1,5 +1,5 @@
 // Visual editor: pages, a grid that mirrors the phone, and the panel for the selected key.
-import { addFolder, addKey, allKeyIds, cellSize, effectiveStyle, isKeyActive, newId, placeKeys, sceneKey, type KeyDef, type Profile } from '@livedeck/shared';
+import { addFolder, addKey, allKeyIds, cellSize, effectiveStyle, isKeyActive, newId, placeKeys, sceneKey, type KeyDef, type Profile } from '@istreampad/shared';
 import { useEffect, type CSSProperties } from 'react';
 import { KeyFace, useSize } from '../Deck';
 import { UiIcon } from '../Icon';

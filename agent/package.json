@@ -1,10 +1,10 @@
 {
-  "name": "@livedeck/agent",
+  "name": "@istreampad/agent",
   "private": true,
   "version": "0.1.0",
   "license": "GPL-3.0-or-later",
-  "productName": "LiveDeck",
-  "description": "LiveDeck desktop agent",
+  "productName": "iStreamPad",
+  "description": "iStreamPad desktop agent",
   "type": "module",
   "main": "dist/electron/main.cjs",
   "scripts": {
@@ -14,7 +14,7 @@
     "dist": "node scripts/stage.mjs && electron-builder --config electron-builder.config.cjs --publish never"
   },
   "dependencies": {
-    "@livedeck/shared": "*",
+    "@istreampad/shared": "*",
     "obs-websocket-js": "^5.0.8",
     "qrcode": "^1.5.4",
     "ws": "^8.23.1"

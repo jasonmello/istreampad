@@ -4,7 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { watchFile, unwatchFile } from 'node:fs';
 import { join } from 'node:path';
 import QRCode from 'qrcode';
-import { defaultConfig, type Config, type DesktopInfo } from '@livedeck/shared';
+import { defaultConfig, type Config, type DesktopInfo } from '@istreampad/shared';
 import { ActionRunner, type Platform } from './actions';
 import { Hub } from './hub';
 import { JsonFile } from './jsonFile';
@@ -117,7 +117,7 @@ export async function startAgent(o: AgentOptions) {
     if (pairing.current().expiresAt - Date.now() > 4 * 60_000) void hub.pushDesktopInfo();
   }, 30_000);
 
-  log(`LiveDeck is running at ${baseUrl()}`);
+  log(`iStreamPad is running at ${baseUrl()}`);
 
   return {
     get port() {

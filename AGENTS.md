@@ -1,4 +1,4 @@
-# LiveDeck: agent map
+# iStreamPad: agent map
 
 Turns a phone or tablet into a stream controller for OBS Studio. A desktop agent (Electron, Mac and Windows) serves a PWA on the home network; the phone shows a grid of keys; a press runs an action on the computer.
 
@@ -10,7 +10,7 @@ Turns a phone or tablet into a stream controller for OBS Studio. A desktop agent
 - `webapp/src/`: React deck (`Deck.tsx`), pairing (`Pair.tsx`), desktop window (`Desktop.tsx`, tabs Keys and Connect), socket (`net.ts`), state (`store.ts`).
 - `webapp/src/editor/`: visual key editor (`Editor.tsx` grid, `KeyPanel.tsx`, `ActionEditor.tsx`, `state.ts` saves edits).
 - `shared/src/edit.ts` (pure profile edits) and `shared/src/validate.ts` (`validateProfile`, run by the agent before saving).
-- Tests: `shared/test/`, `agent/test/` (`fakeObs.ts` is an in-memory OBS).
+- Tests: `shared/test/`, `agent/test/` (`fakeObs.ts` is an in-memory OBS; `demoObs.test.ts` runs the real obs-websocket-js client against `scripts/demo-obs.mjs`).
 
 ## Commands
 - `npm install`
@@ -19,6 +19,8 @@ Turns a phone or tablet into a stream controller for OBS Studio. A desktop agent
 - `npm run dev:web`: webapp with hot reload on Vite (needs `npm run dev` running for `/ws`).
 - `npm start`: builds everything and opens the Electron app.
 - `npm run dist`: installer for the current OS in `release/dist` (`agent/scripts/stage.mjs` then electron-builder with `agent/electron-builder.config.cjs`). CI builds both in `.github/workflows/release.yml`; a tag `v*` publishes a Release.
+- `npm run demo:obs`: pretend OBS (obs-websocket v5, JSON and MessagePack) on port 4455, `scripts/demo-obs.mjs`. Use it to try the app without OBS.
+- `npm run screenshots`: README pictures in `docs/screenshots/` (`scripts/screenshots.mjs`, Electron + demo OBS + headless agent).
 - `node scripts/make-icons.mjs`: redraws the PNG icons.
 
 ## Rules that do not break
@@ -29,7 +31,7 @@ Turns a phone or tablet into a stream controller for OBS Studio. A desktop agent
 - Everything in English. Product text follows the voice in `DESIGN.md`.
 
 ## Not verified yet
-- Real OBS (only the fake OBS in tests), the Windows installer on a real PC, nut-js hotkeys on a real Mac with Accessibility permission, sound playback, iPhone home-screen install. Installers are not code-signed.
+- Real OBS (tests use the fake and the demo OBS), the Windows installer on a real PC, nut-js hotkeys on a real Mac with Accessibility permission, sound playback, iPhone home-screen install. Installers are not code-signed.
 
 ## Before X, read Y
 | Before | Read |

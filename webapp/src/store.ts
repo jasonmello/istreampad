@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { EMPTY_OBS, type DesktopInfo, type LiveState, type Profile, type ServerMsg } from '@livedeck/shared';
+import { EMPTY_OBS, type DesktopInfo, type LiveState, type Profile, type ServerMsg } from '@istreampad/shared';
 
 export type ConnStatus = 'connecting' | 'online' | 'offline';
 
@@ -20,7 +20,7 @@ interface DeckStore {
   showToast(msg: string): void;
 }
 
-const TOKEN_KEY = 'livedeck.token';
+const TOKEN_KEY = 'istreampad.token';
 
 export const storage = {
   token: (): string | null => {

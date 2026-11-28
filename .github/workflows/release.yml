@@ -72,5 +72,5 @@ jobs:
         run: >
           gh release create "$GITHUB_REF_NAME" installers/*
           --repo "$GITHUB_REPOSITORY"
-          --title "LiveDeck $GITHUB_REF_NAME"
+          --title "iStreamPad $GITHUB_REF_NAME"
           --generate-notes

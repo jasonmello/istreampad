@@ -3,7 +3,7 @@ import { createReadStream, statSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { WebSocketServer } from 'ws';
-import { MAX_PROFILE_MESSAGE } from '@livedeck/shared';
+import { MAX_PROFILE_MESSAGE } from '@istreampad/shared';
 import type { Hub } from './hub';
 import { isLocalAddress, isLoopback } from './lan';
 

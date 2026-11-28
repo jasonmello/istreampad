@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
-import { cellSize, effectiveStyle, isKeyActive, placeKeys, sceneKey, type KeyDef, type KeyStyle } from '@livedeck/shared';
+import { cellSize, effectiveStyle, isKeyActive, placeKeys, sceneKey, type KeyDef, type KeyStyle } from '@istreampad/shared';
 import { KeyIcon, UiIcon } from './Icon';
 import { send } from './net';
 import { useDeck } from './store';

@@ -1,5 +1,5 @@
 {
-  "name": "@livedeck/webapp",
+  "name": "@istreampad/webapp",
   "private": true,
   "version": "0.1.0",
   "license": "GPL-3.0-or-later",
@@ -9,7 +9,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@livedeck/shared": "*",
+    "@istreampad/shared": "*",
     "lucide-react": "^1.83.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
