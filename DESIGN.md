@@ -40,6 +40,9 @@ System font stack (`--font`: SF on Apple, Segoe UI on Windows). Monospace (`--mo
 ## Motion
 One easing, `--ease: cubic-bezier(0.2, 0, 0, 1)`. Press 40 ms in, 120 ms out. Color changes 160 ms. Error shake 300 ms.
 
+## Banner
+`docs/banner.jpg` (1280×640, under 1 MB): README header and the GitHub social preview. Headline "Your stream. In your hands.", the app icon, a phone with the default deck (LIVE and REC lit, Camera on air, mic muted) on the red key shape, the blue wave linking it to OBS on a monitor. Keep it in step with the real deck when the default profile changes.
+
 ## Voice
 - Plain and short; say what to do next. "OBS is closed, or its WebSocket server is off (OBS → Tools → WebSocket Server Settings)."
 - Name menus exactly as the app shows them, with `→` between steps.
